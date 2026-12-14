@@ -38,9 +38,10 @@ exports.handler = async (event) => {
     ''
   );
   const segments = cleanedPath.split('/').filter(Boolean);
+  const rootName = (segments[0] || '').replace(/\.json$/, '');
   const isAllowedPath =
     segments.length > 0 &&
-    ALLOWED_ROOTS.has(segments[0]) &&
+    ALLOWED_ROOTS.has(rootName) &&
     cleanedPath.endsWith('.json');
 
   if (!isAllowedPath) {
